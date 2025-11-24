@@ -1,0 +1,13 @@
+{
+    "permissions": [
+        {
+            "type": "Bank",
+            "groups": [
+                {
+                    "name": "Reporting",
+                    "roles": ["View Bank GLs Report"]
+                }
+            ]
+        }
+    ]
+}

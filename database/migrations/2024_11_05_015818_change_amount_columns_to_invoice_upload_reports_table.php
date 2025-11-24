@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('invoice_upload_reports', function (Blueprint $table) {
+            $table->double('net_invoice_amount')->nullable()->change();
+            $table->double('tax_amount')->nullable()->change();
+            $table->double('total_payable')->nullable()->change();
+            $table->double('credit_note_amount')->nullable()->change();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('invoice_upload_reports', function (Blueprint $table) {
+            $table->bigInteger('net_invoice_amount')->nullable();
+            $table->bigInteger('tax_amount')->nullable();
+            $table->bigInteger('total_payable')->nullable();
+            $table->bigInteger('credit_note_amount')->nullable();
+        });
+    }
+};
